@@ -227,7 +227,7 @@ public class SamlService extends AuthorizationEndpointBase {
             StatusResponseType statusResponse = (StatusResponseType) holder.getSamlObject();
             // validate destination
             if (isDestinationRequired() &&
-                    statusResponse.getDestination() == null && containsUnencryptedSignature(holder)) {
+                    statusResponse.getDestination() == null) {
                 event.detail(Details.REASON, Errors.MISSING_REQUIRED_DESTINATION);
                 event.error(Errors.INVALID_SAML_LOGOUT_RESPONSE);
                 return error(session, null, Response.Status.BAD_REQUEST, Messages.INVALID_REQUEST);
@@ -339,7 +339,7 @@ public class SamlService extends AuthorizationEndpointBase {
             logger.debug("verified request");
 
             if (isDestinationRequired() &&
-                    requestAbstractType.getDestination() == null && containsUnencryptedSignature(documentHolder)) {
+                    requestAbstractType.getDestination() == null) {
                 event.detail(Details.REASON, Errors.MISSING_REQUIRED_DESTINATION);
                 event.error(Errors.INVALID_REQUEST);
                 return error(session, null, Response.Status.BAD_REQUEST, Messages.INVALID_REQUEST);
