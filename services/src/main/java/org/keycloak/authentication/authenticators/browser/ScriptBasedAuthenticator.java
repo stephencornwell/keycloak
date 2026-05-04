@@ -112,9 +112,8 @@ public class ScriptBasedAuthenticator implements Authenticator {
     private void tryInvoke(String functionName, AuthenticationFlowContext context) {
 
         if (!hasAuthenticatorConfig(context)) {
-            // this is an empty not yet configured script authenticator
-            // we mark this execution as success to not lock out users due to incompletely configured authenticators.
-            context.success();
+            LOGGER.warn("Script authenticator is not configured — failing authentication to prevent bypass");
+            context.failure(AuthenticationFlowError.INTERNAL_ERROR);
             return;
         }
 

@@ -50,9 +50,9 @@ public class SAML2Signature {
 
     private static final PicketLinkLogger logger = PicketLinkLoggerFactory.getLogger();
 
-    private String signatureMethod = SignatureMethod.RSA_SHA1;
+    private String signatureMethod = SignatureMethod.RSA_SHA256;
 
-    private String digestMethod = DigestMethod.SHA1;
+    private String digestMethod = DigestMethod.SHA256;
 
     private Node sibling;
 

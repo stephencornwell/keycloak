@@ -66,7 +66,7 @@ public class BaseSAML2BindingBuilder<T extends BaseSAML2BindingBuilder> {
     protected X509Certificate signingCertificate;
     protected boolean sign;
     protected boolean signAssertions;
-    protected SignatureAlgorithm signatureAlgorithm = SignatureAlgorithm.RSA_SHA1;
+    protected SignatureAlgorithm signatureAlgorithm = SignatureAlgorithm.RSA_SHA256;
     protected String relayState;
     protected int encryptionKeySize = 256;
     protected PublicKey encryptionPublicKey;
