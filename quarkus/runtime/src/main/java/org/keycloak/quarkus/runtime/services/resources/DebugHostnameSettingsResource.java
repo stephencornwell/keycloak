@@ -48,6 +48,8 @@ import org.keycloak.quarkus.runtime.configuration.Configuration;
 import org.keycloak.quarkus.runtime.configuration.mappers.HostnameV2PropertyMappers;
 import org.keycloak.services.Urls;
 import org.keycloak.services.cors.Cors;
+import org.keycloak.services.resources.admin.AdminAuth;
+import org.keycloak.services.resources.admin.AdminRoot;
 import org.keycloak.theme.FreeMarkerException;
 import org.keycloak.theme.Theme;
 import org.keycloak.theme.freemarker.FreeMarkerProvider;
@@ -83,6 +85,8 @@ public class DebugHostnameSettingsResource {
     @Path("/{realmName}/" + DEFAULT_PATH_SUFFIX)
     @Produces(MediaType.TEXT_HTML)
     public String debug(final @PathParam("realmName") String realmName) throws IOException, FreeMarkerException {
+        AdminRoot.authenticateRealmAdminRequest(keycloakSession);
+
         RealmModel realmModel = keycloakSession.realms().getRealmByName(realmName);
 
         if (realmModel == null) {
@@ -132,6 +136,7 @@ public class DebugHostnameSettingsResource {
     @Path("/{realmName}/" + DEFAULT_PATH_SUFFIX + "/" + PATH_FOR_TEST_CORS_IN_HEADERS)
     @Produces(MediaType.TEXT_PLAIN)
     public Response test(final @PathParam("realmName") String realmName, @DefaultValue("false") @QueryParam("frontEnd") boolean frontEnd) {
+        AdminRoot.authenticateRealmAdminRequest(keycloakSession);
         String text = "OK";
         String corsOrigin = keycloakSession.getContext().getRequestHeaders().getHeaderString(Cors.ORIGIN_HEADER);
         URI requestUri = keycloakSession.getContext().getUri().getRequestUri();
