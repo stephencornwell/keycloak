@@ -225,14 +225,14 @@ public abstract class AbstractUsernameFormAuthenticator extends AbstractFormAuth
         context.getEvent().user(user);
         context.getEvent().error(Errors.INVALID_USER_CREDENTIALS);
 
+        if (isEmptyPassword) {
+            AuthenticatorUtils.dummyHash(context);
+        }
+
         AuthenticatorUtils.setupReauthenticationInUsernamePasswordFormError(context);
 
         Response challengeResponse = challenge(context, getDefaultChallengeMessage(context), FIELD_PASSWORD);
-        if(isEmptyPassword) {
-            context.forceChallenge(challengeResponse);
-        }else{
-            context.failureChallenge(AuthenticationFlowError.INVALID_CREDENTIALS, challengeResponse);
-        }
+        context.failureChallenge(AuthenticationFlowError.INVALID_CREDENTIALS, challengeResponse);
 
         if (clearUser) {
             context.clearUser();
