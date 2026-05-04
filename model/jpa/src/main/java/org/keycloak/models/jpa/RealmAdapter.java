@@ -289,7 +289,7 @@ public class RealmAdapter implements StorageProviderRealmModel, JpaModel<RealmEn
 
     @Override
     public boolean isBruteForceProtected() {
-        return getAttribute("bruteForceProtected", false);
+        return getAttribute("bruteForceProtected", true);
     }
 
     @Override
@@ -333,7 +333,7 @@ public class RealmAdapter implements StorageProviderRealmModel, JpaModel<RealmEn
 
     @Override
     public int getMaxFailureWaitSeconds() {
-        return getAttribute("maxFailureWaitSeconds", 0);
+        return getAttribute("maxFailureWaitSeconds", 900);
     }
 
     @Override
@@ -343,7 +343,7 @@ public class RealmAdapter implements StorageProviderRealmModel, JpaModel<RealmEn
 
     @Override
     public int getWaitIncrementSeconds() {
-        return getAttribute("waitIncrementSeconds", 0);
+        return getAttribute("waitIncrementSeconds", 60);
     }
 
     @Override
@@ -353,7 +353,7 @@ public class RealmAdapter implements StorageProviderRealmModel, JpaModel<RealmEn
 
     @Override
     public long getQuickLoginCheckMilliSeconds() {
-        return getAttribute("quickLoginCheckMilliSeconds", 0L);
+        return getAttribute("quickLoginCheckMilliSeconds", 1000L);
     }
 
     @Override
@@ -363,7 +363,7 @@ public class RealmAdapter implements StorageProviderRealmModel, JpaModel<RealmEn
 
     @Override
     public int getMinimumQuickLoginWaitSeconds() {
-        return getAttribute("minimumQuickLoginWaitSeconds", 0);
+        return getAttribute("minimumQuickLoginWaitSeconds", 60);
     }
 
     @Override
@@ -373,7 +373,7 @@ public class RealmAdapter implements StorageProviderRealmModel, JpaModel<RealmEn
 
     @Override
     public int getMaxDeltaTimeSeconds() {
-        return getAttribute("maxDeltaTimeSeconds", 0);
+        return getAttribute("maxDeltaTimeSeconds", 43200);
     }
 
     @Override
@@ -383,7 +383,7 @@ public class RealmAdapter implements StorageProviderRealmModel, JpaModel<RealmEn
 
     @Override
     public int getFailureFactor() {
-        return getAttribute("failureFactor", 0);
+        return getAttribute("failureFactor", 30);
     }
 
     @Override
